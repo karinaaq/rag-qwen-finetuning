@@ -1,17 +1,19 @@
 """Compute RAG answer metrics from a predictions file.
 
-Usage: python src/metrics.py results/base_simple.jsonl
+Usage: python -m fine_tuning.metrics results/finetuned_val.jsonl
 """
 
-import json
 import re
 import sys
+
+from fine_tuning.io_utils import read_jsonl
+from fine_tuning.prompts import REFUSAL
 
 CITATION_PATTERN = r"\[(\d+)\]"
 
 
 def is_refusal(text):
-    return "i don't know" in text.lower()
+    return REFUSAL.lower() in text.lower()
 
 
 def citations(text):
@@ -51,9 +53,7 @@ def compute_metrics(rows):
 
 
 def main():
-    with open(sys.argv[1], encoding="utf-8") as file:
-        rows = [json.loads(line) for line in file]
-
+    rows = read_jsonl(sys.argv[1])
     print(f"Examples: {len(rows)}")
     for name, value in compute_metrics(rows).items():
         print(f"{name}: {value:.1f}%")
