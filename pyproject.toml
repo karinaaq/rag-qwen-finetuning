@@ -1,0 +1,38 @@
+[project]
+name = "fine-tuning"
+version = "0.1.0"
+description = "QLoRA fine-tuning of Qwen2.5-1.5B to answer from retrieved context, cite sources, and say -I don't know- when the context is insufficient."
+readme = "README.md"
+authors = [
+    { name = "Karina", email = "edithaquinoc@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.16.0",
+    "bitsandbytes>=0.51.0",
+    "datasets>=5.2.0",
+    "peft>=0.22.0",
+    "torch>=2.14.1",
+    "transformers>=5.27.1",
+    "trl>=1.21.0",
+]
+
+[project.scripts]
+fine-tuning = "fine_tuning:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+]
